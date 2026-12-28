@@ -133,7 +133,6 @@ summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}
 <style>
 .opt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;min-height:64px;border-bottom:1px solid var(--line)}.opt small{display:block;color:var(--soft);font-size:14px}
 .step{display:flex;align-items:center;gap:6px}.step button{width:44px;border-radius:12px;background:var(--panel);font-size:22px;font-weight:600}.step b{width:30px;text-align:center}
-input[type=checkbox]{appearance:none;width:54px;height:32px;border-radius:16px;background:var(--line);position:relative;flex:none;margin:0;cursor:pointer}input[type=checkbox]::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:4px;left:4px;transition:.2s}input[type=checkbox]:checked{background:var(--act)}input[type=checkbox]:checked::after{left:26px}
 input[type=range]{width:100%;accent-color:var(--act);height:44px}
 </style>
 <section id="v-settings" hidden><div class="w">
@@ -142,7 +141,6 @@ input[type=range]{width:100%;accent-color:var(--act);height:44px}
 <label for="voice">Английский голос телефона</label><select id="voice" style="margin:6px 0 4px"></select><p class="soft" id="vnote" style="font-size:15px"></p>
 <label for="rate">Скорость речи: <b id="ratev"></b></label><input type="range" id="rate" min="0.6" max="1.2" step="0.05">
 <button class="b q" id="vtest"><svg class="i"><use href="#play"/></svg>Проверить голос</button>
-<label class="opt" style="margin-top:10px"><span>Произносить предложение<small>сразу после открытия слова</small></span><input type="checkbox" id="auto"></label>
 <h2>Повторение</h2>
 <div class="opt" style="padding-top:0"><span>Новых карточек в день</span><div class="step"><button id="f-" aria-label="Меньше">−</button><b id="fresh"></b><button id="f+" aria-label="Больше">+</button></div></div>
 <h2>Архив</h2>
@@ -156,7 +154,8 @@ input[type=range]{width:100%;accent-color:var(--act);height:44px}
 
 <style>
 #nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:2}
-#nav a{flex:1;max-width:150px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none;border-radius:14px}
+#nav,.top,.seg,.aud,.rate,.today,#plot,#axis,.step,.lv{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#nav a{flex:1;max-width:150px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;font-weight:600;color:var(--soft);text-decoration:none;border-radius:14px}
 #nav [aria-current]{color:var(--act)}
 </style>
 <nav id="nav"><a href="#"><svg class="i"><use href="#home"/></svg>Учить</a><a href="#cards"><svg class="i"><use href="#list"/></svg>Карточки</a><a href="#stats"><svg class="i"><use href="#bars"/></svg>Статистика</a><a href="#settings"><svg class="i"><use href="#set"/></svg>Настройки</a></nav>
@@ -173,7 +172,7 @@ input[type=range]{width:100%;accent-color:var(--act);height:44px}
 #en mark{padding:.04em .2em;border-radius:8px;transition:color .25s}#en.shut mark{color:transparent;user-select:none;cursor:pointer}
 #ruu{font-size:19px;line-height:1.45;color:var(--soft);margin:0}
 .aud{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
-.aud button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;font-size:14px;font-weight:600;border-radius:16px}
+.aud button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;font-size:15px;font-weight:600;border-radius:16px}
 .aud span{width:56px;height:56px;border-radius:50%;background:var(--panel);display:grid;place-items:center}
 .aud .on span{background:var(--act);color:var(--onact)}#rec.on span{background:#c43d22;color:#fff;box-shadow:0 0 0 calc(var(--lvl,0)*16px) #c43d2255}
 .rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rate button{border-radius:18px;min-height:66px;font-weight:700;font-size:16px;line-height:1.25;background:#ffffff22;color:#fff;padding:6px 2px}.rate small{display:block;font-weight:400;font-size:13px}.rate [data-g="3"]{background:var(--mark);color:#0c2a31}
@@ -2240,7 +2239,7 @@ const parse=t=>{const out=[];
   }return out};
 
 /* ---------- хранение ---------- */
-const blank=()=>({v:2,cards:[],days:{},set:{voice:'',rate:.9,fresh:8,auto:true},saved:0,first:Date.now(),last:0});
+const blank=()=>({v:2,cards:[],days:{},set:{voice:'',rate:.9,fresh:8},saved:0,first:Date.now(),last:0});
 const mk=c=>({id:uid(),en:c.en,ru:c.ru,f:null});
 const addAll=a=>{const have=new Set(S.cards.map(c=>norm(c.en)));let n=0;for(const c of a){const k=norm(c.en);if(have.has(k))continue;have.add(k);S.cards.push(mk(c));n++}return n};
 let S,canStore=true;
@@ -2325,7 +2324,7 @@ const drawStudy=()=>{track();$('back').disabled=!undo;$('edit').disabled=!cur;$(
   drawText();$('en').classList.add('shut');$('sc').style.animation='none';void $('sc').offsetWidth;$('sc').style.animation=''};
 const G=[[1,'Не помню'],[2,'Трудно'],[3,'Помню']];let plan=null;
 const reveal=()=>{if(!cur||!$('en').classList.contains('shut'))return;$('en').classList.remove('shut');const now=new Date();plan=F.repeat(rev(cur.f),now);
-  $('rates').innerHTML=G.map(([g,t])=>`<button data-g="${g}">${t}<small>${ago(plan[g].card.due-now)}</small></button>`).join('');$('show').hidden=true;$('rates').hidden=false;if(S.set.auto&&!recOn)speak(cur.en)};
+  $('rates').innerHTML=G.map(([g,t])=>`<button data-g="${g}">${t}<small>${ago(plan[g].card.due-now)}</small></button>`).join('');$('show').hidden=true;$('rates').hidden=false};
 const grade=g=>{if(!cur||!plan)return;const d=day();undo={id:cur.id,f:cur.f,k:dk(),fresh:!cur.f,ok:g>1};
   if(!cur.f)d.fresh++;d.rev++;if(g>1)d.ok++;cur.f=JSON.parse(JSON.stringify(plan[g].card));plan=null;done++;S.last=Date.now();save();next()};
 const stepBack=()=>{const u=undo,c=u&&S.cards.find(c=>c.id===u.id);if(!c)return;undo=null;c.f=u.f;const d=S.days[u.k];if(d){d.rev--;if(u.fresh)d.fresh--;if(u.ok)d.ok--}done=Math.max(0,done-1);save();hush();dropRec();cur=c;setMine(null);recUI();drawStudy()};
@@ -2396,10 +2395,10 @@ $('s-m').onclick=e=>{const b=e.target.closest('button');if(b){met=b.dataset.v;dr
 /* ---------- настройки и архив ---------- */
 function drawVoices(){const v=voice();$('voice').innerHTML=voices.map(x=>`<option value="${esc(x.voiceURI)}">${esc(x.name)} (${esc(lang(x))}${x.localService?'':', нужен интернет'})</option>`).join('')||'<option>Английский голос не найден</option>';if(v)$('voice').value=v.voiceURI;$('voice').disabled=!voices.length;
   $('vnote').textContent=voices.length?'Для занятий без сети выбирайте голос без пометки об интернете.':'Скачайте English (US) в настройках телефона: «Синтез речи Google» → «Установка голосовых данных».'}
-const drawSet=()=>{loadVoices();$('rate').value=S.set.rate;$('ratev').textContent=Math.round(S.set.rate*100)+'%';$('auto').checked=S.set.auto;$('fresh').textContent=S.set.fresh;
+const drawSet=()=>{loadVoices();$('rate').value=S.set.rate;$('ratev').textContent=Math.round(S.set.rate*100)+'%';$('fresh').textContent=S.set.fresh;
   $('last').textContent=S.saved?'Последняя копия: '+new Date(S.saved).toLocaleString('ru',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'Копий пока не было. В файл войдут карточки, прогресс и статистика.'};
 $('voice').onchange=e=>{S.set.voice=e.target.value;save()};$('rate').oninput=e=>{S.set.rate=+e.target.value;$('ratev').textContent=Math.round(S.set.rate*100)+'%';save()};
-$('vtest').onclick=()=>speak('Excuse me, can you help me? How much is it?');$('auto').onchange=e=>{S.set.auto=e.target.checked;save()};
+$('vtest').onclick=()=>speak('Excuse me, can you help me? How much is it?');
 for(const[i,d]of[['f-',-1],['f+',1]])$(i).onclick=()=>{S.set.fresh=Math.min(30,Math.max(0,S.set.fresh+d));$('fresh').textContent=S.set.fresh;save()};
 const bak=()=>{const d=new Date();return new File([JSON.stringify({...S,saved:+d})],`english-cards-${dk(d)}-${z(d.getHours())}${z(d.getMinutes())}.txt`,{type:'text/plain'})};
 const kept=t=>{S.saved=Date.now();save();route();toast(t)};
