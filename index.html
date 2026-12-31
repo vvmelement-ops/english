@@ -42,17 +42,17 @@ textarea{min-height:120px;resize:vertical;display:block}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="play" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
-<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></symbol>
-<symbol id="stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
-<symbol id="cmp" viewBox="0 0 24 24"><path d="M4 8h13l-3.500-3.500M20 16H7l3.500 3.500"/></symbol>
-<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-<symbol id="undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></symbol>
-<symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/></symbol>
-<symbol id="home" viewBox="0 0 24 24"><path d="M12 3v13M12 4c4 2.500 6 6.500 6.500 12H12M9.500 7.500C7.500 10 6 13 5.500 16H12M3.500 19c2 1.500 3.700 1.500 5.700 0 2 1.500 3.700 1.500 5.700 0 2 1.500 3.700 1.500 5.700 0"/></symbol>
-<symbol id="list" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2.500"/><path d="M6.500 4.500h11M8 14h6"/></symbol>
-<symbol id="bars" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V5M19 20v-10"/></symbol>
-<symbol id="set" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.700"/><circle cx="8" cy="17" r="2.700"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+<symbol id="i-cmp" viewBox="0 0 24 24"><path d="M4 8h13l-3.500-3.500M20 16H7l3.500 3.500"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3v13M12 4c4 2.500 6 6.500 6.500 12H12M9.500 7.500C7.500 10 6 13 5.500 16H12M3.500 19c2 1.500 3.700 1.500 5.700 0 2 1.500 3.700 1.500 5.700 0 2 1.500 3.700 1.500 5.700 0"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2.500"/><path d="M6.500 4.500h11M8 14h6"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V5M19 20v-10"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.700"/><circle cx="8" cy="17" r="2.700"/></symbol>
 </defs></svg>
 
 <main>
@@ -140,7 +140,7 @@ input[type=range]{width:100%;accent-color:var(--act);height:44px}
 <h2>Голос</h2>
 <label for="voice">Английский голос телефона</label><select id="voice" style="margin:6px 0 4px"></select><p class="soft" id="vnote" style="font-size:15px"></p>
 <label for="rate">Скорость речи: <b id="ratev"></b></label><input type="range" id="rate" min="0.6" max="1.2" step="0.05">
-<button class="b q" id="vtest"><svg class="i"><use href="#play"/></svg>Проверить голос</button>
+<button class="b q" id="vtest"><svg class="i"><use href="#i-play"/></svg>Проверить голос</button>
 <h2>Повторение</h2>
 <div class="opt" style="padding-top:0"><span>Новых карточек в день</span><div class="step"><button id="f-" aria-label="Меньше">−</button><b id="fresh"></b><button id="f+" aria-label="Больше">+</button></div></div>
 <h2>Архив</h2>
@@ -158,16 +158,16 @@ input[type=range]{width:100%;accent-color:var(--act);height:44px}
 #nav a{flex:1;max-width:150px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;font-weight:600;color:var(--soft);text-decoration:none;border-radius:14px}
 #nav [aria-current]{color:var(--act)}
 </style>
-<nav id="nav"><a href="#"><svg class="i"><use href="#home"/></svg>Учить</a><a href="#cards"><svg class="i"><use href="#list"/></svg>Карточки</a><a href="#stats"><svg class="i"><use href="#bars"/></svg>Статистика</a><a href="#settings"><svg class="i"><use href="#set"/></svg>Настройки</a></nav>
+<nav id="nav"><a href="#"><svg class="i"><use href="#i-home"/></svg>Учить</a><a href="#cards"><svg class="i"><use href="#i-list"/></svg>Карточки</a><a href="#stats"><svg class="i"><use href="#i-bars"/></svg>Статистика</a><a href="#settings"><svg class="i"><use href="#i-set"/></svg>Настройки</a></nav>
 
 <style>
-#study{position:fixed;inset:0;background:var(--sea);color:#fff;display:flex;flex-direction:column;z-index:5;overflow-y:auto}
-#study .in{width:100%;max-width:620px;margin:0 auto;flex:1;display:flex;flex-direction:column;padding:8px 16px calc(18px + env(safe-area-inset-bottom))}
+#study{position:fixed;inset:0;background:var(--sea);color:#fff;display:flex;flex-direction:column;z-index:5}
+#study .in{width:100%;max-width:620px;margin:0 auto;flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 16px calc(18px + env(safe-area-inset-bottom))}
 .bar{display:flex;align-items:center;gap:2px}.bar button{width:44px;display:grid;place-items:center;border-radius:12px}
 .track{flex:1;height:44px;margin:0 22px 0 14px;position:relative}.track::before,.track u{content:"";position:absolute;left:0;top:29px;height:4px;border-radius:2px;width:100%;background:#ffffff40}.track u{background:var(--mark);transition:width .6s}
 .track svg{position:absolute;width:32px;height:30px;top:2px;margin-left:-16px;transition:left .6s}
-#sc{background:var(--card);color:var(--ink);border-radius:26px;margin:10px 0 16px;flex:1;display:flex;flex-direction:column;padding:26px 22px 14px;animation:in .28s ease-out}@keyframes in{from{transform:translateY(18px);opacity:0}}
-#txt{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;overflow-wrap:anywhere}
+#sc{background:var(--card);color:var(--ink);border-radius:26px;margin:10px 0 16px;flex:1;min-height:0;display:flex;flex-direction:column;padding:26px 22px 14px;animation:in .28s ease-out}@keyframes in{from{transform:translateY(18px);opacity:0}}
+#txt{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:18px;overflow-wrap:break-word}#en{margin-top:auto!important}#ruu{margin-bottom:auto!important}
 #en{font-size:clamp(26px,8vw,34px);line-height:1.38;font-weight:700;letter-spacing:-.015em;margin:0}#en.long{font-size:clamp(22px,6.4vw,28px)}
 #en mark{padding:.04em .2em;border-radius:8px;transition:color .25s}#en.shut mark{color:transparent;user-select:none;cursor:pointer}
 #ruu{font-size:19px;line-height:1.45;color:var(--soft);margin:0}
@@ -176,16 +176,16 @@ input[type=range]{width:100%;accent-color:var(--act);height:44px}
 .aud span{width:56px;height:56px;border-radius:50%;background:var(--panel);display:grid;place-items:center}
 .aud .on span{background:var(--act);color:var(--onact)}#rec.on span{background:#c43d22;color:#fff;box-shadow:0 0 0 calc(var(--lvl,0)*16px) #c43d2255}
 .rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rate button{border-radius:18px;min-height:66px;font-weight:700;font-size:16px;line-height:1.25;background:#ffffff22;color:#fff;padding:6px 2px}.rate small{display:block;font-weight:400;font-size:13px}.rate [data-g="3"]{background:var(--mark);color:#0c2a31}
-#end{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}#end svg{width:min(100%,300px);margin:0 auto}#end p{font-size:17px;margin:0}
+#end{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px;text-align:center}#end>:first-child{margin-top:auto!important}#end>:last-child{margin-bottom:auto}#end>*{flex:none}#end svg{width:min(100%,300px);margin:0 auto}#end p{font-size:17px;margin:0}
 #end .more{color:#fff;font-weight:600;background:#ffffff22;border-radius:18px;min-height:56px}
-dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);width:min(560px,calc(100% - 24px));padding:20px;max-height:92vh;overflow:auto}dialog::backdrop{background:#04181dbb}
+dialog{border:1px solid var(--line);border-radius:24px;background:var(--bg);color:var(--ink);width:min(560px,calc(100% - 24px));padding:20px;max-height:92vh;overflow:auto}dialog::backdrop{background:#04181dbb}
 dialog label{font-weight:600;display:block;margin:12px 0 6px}#chips{display:flex;flex-wrap:wrap;gap:6px}#chips button{padding:0 12px;border-radius:12px;background:var(--panel);font-weight:600}#chips [aria-pressed=true]{background:var(--mark);color:#0c2a31}
 #toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:520px;margin:auto;background:#0c2a31;color:#fff;border-radius:16px;padding:8px 8px 8px 18px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9;box-shadow:0 0 0 1px #ffffff33}#study:not([hidden])~#toast{bottom:auto;top:60px}#toast button{color:var(--mark);font-weight:700;padding:0 14px}
 </style>
 <div id="study" hidden><div class="in">
-<div class="bar"><button id="quit" aria-label="Закончить"><svg class="i"><use href="#x"/></svg></button><div class="track"><u></u><svg viewBox="0 0 80 76" aria-hidden="true"><path d="M42 4c18 14 26 32 27 50H42z" fill="#fff"/><path d="M35 14C24 28 18 40 17 54h18z" fill="#ff7a5c"/><path d="M6 59h70c-5 11-12 15-22 15H26C16 74 9 69 6 59z" fill="var(--mark)"/></svg></div><button id="back" aria-label="Вернуть прошлую карточку"><svg class="i"><use href="#undo"/></svg></button><button id="edit" aria-label="Исправить карточку"><svg class="i"><use href="#pen"/></svg></button></div>
+<div class="bar"><button id="quit" aria-label="Закончить"><svg class="i"><use href="#i-x"/></svg></button><div class="track"><u></u><svg viewBox="0 0 80 76" aria-hidden="true"><path d="M42 4c18 14 26 32 27 50H42z" fill="#fff"/><path d="M35 14C24 28 18 40 17 54h18z" fill="#ff7a5c"/><path d="M6 59h70c-5 11-12 15-22 15H26C16 74 9 69 6 59z" fill="var(--mark)"/></svg></div><button id="back" aria-label="Вернуть прошлую карточку"><svg class="i"><use href="#i-undo"/></svg></button><button id="edit" aria-label="Исправить карточку"><svg class="i"><use href="#i-pen"/></svg></button></div>
 <div id="sc"><div id="txt"><p id="en" lang="en"></p><p id="ruu"></p></div>
-<div class="aud"><button id="say"><span><svg class="i"><use href="#play"/></svg></span>Слушать</button><button id="rec"><span><svg class="i"><use href="#mic"/></svg></span><em style="font-style:normal">Записать</em></button><button id="cmp"><span><svg class="i"><use href="#cmp"/></svg></span>Сравнить</button></div></div>
+<div class="aud"><button id="say"><span><svg class="i"><use href="#i-play"/></svg></span>Слушать</button><button id="rec"><span><svg class="i"><use href="#i-mic"/></svg></span><em style="font-style:normal">Записать</em></button><button id="cmp"><span><svg class="i"><use href="#i-cmp"/></svg></span><em style="font-style:normal">Сравнить</em></button></div></div>
 <button class="big" id="show">Показать слово</button>
 <div class="rate" id="rates" hidden></div>
 <div id="end" hidden></div>
@@ -198,6 +198,35 @@ dialog label{font-weight:600;display:block;margin:12px 0 6px}#chips{display:flex
 <div class="row" style="margin-top:18px"><button class="b" id="d-ok">Сохранить</button><button class="b q" id="d-no">Отмена</button></div>
 <button id="d-del" style="color:var(--red);font-weight:600;width:100%;margin-top:8px">Удалить карточку</button></dialog>
 <div id="toast" role="status" hidden></div>
+<style>
+/* Крупный масштаб в телефоне: Chrome увеличивает всю страницу, и на неё остаётся около 240 точек ширины */
+@media (max-width:330px){
+body{font-size:13px;line-height:1.45}
+.w{padding:0 14px}main{padding-bottom:66px}
+h1{font-size:21px}h2{font-size:15px;margin:22px 0 8px}
+button{min-height:36px}svg.i{width:20px;height:20px}
+.big{min-height:44px;font-size:14px;border-radius:13px;padding:6px 12px}.b{font-size:13px;padding:6px 12px;border-radius:11px}.row{gap:8px}.row>*{flex-basis:90px}
+input[type=text],input[type=search],textarea,select{font-size:13px;min-height:38px;padding:7px 10px;border-radius:11px}
+#scene{height:min(33vh,170px)}.home{margin-top:12px}.home h1{font-size:23px}.home .sub{font-size:13px;margin:5px 0 12px}
+.today{margin-top:14px}.today div{padding:9px 0}.today b{font-size:18px}.today span{font-size:10.5px}
+.note{padding:12px;border-radius:14px}
+.top{padding-top:14px;margin-bottom:10px}
+#items button{padding:10px 0;gap:1px 8px}#items b{font-size:14px}#items .ru{font-size:12.5px}#items .d{font-size:11px}
+#adder{padding:12px;border-radius:14px}#adder p,#prev{font-size:12px!important}
+.seg{padding:3px;border-radius:11px;margin-bottom:7px}.seg button{font-size:11.5px;border-radius:9px;padding:0 1px}
+#read{min-height:40px;margin-top:12px}#read b{font-size:20px}#read span{font-size:12px}#plot{height:140px}#plot .g,#axis{font-size:10.5px}#plot,#axis{padding-left:20px}
+.lv{grid-template-columns:52px 1fr 26px;gap:8px;padding:5px 0}#levels~p,#vnote{font-size:12px!important}table{font-size:11.5px}summary{min-height:36px;padding:7px 0}
+.opt{gap:8px;padding:8px 0;min-height:48px}.step button{width:36px;font-size:18px}.step b{width:22px}input[type=range]{height:34px}
+#nav{padding:2px 0 calc(2px + env(safe-area-inset-bottom))}#nav a{min-height:46px;font-size:10px;letter-spacing:-.01em;gap:1px}
+#study .in{padding:2px 10px calc(10px + env(safe-area-inset-bottom))}.bar button{width:34px}.track{margin:0 18px 0 16px;height:36px}.track::before,.track u{top:26px;height:3px}.track svg{width:26px;height:24px;margin-left:-13px;top:4px}
+#sc{border-radius:18px;padding:14px 14px 6px;margin:4px 0 9px}#txt{gap:10px}#en{font-size:21px}#en.long{font-size:18px}#ruu{font-size:14px;line-height:1.4}
+.aud{margin-top:8px;padding-top:6px}.aud button{font-size:11px;gap:3px;padding:2px 0}.aud span{width:42px;height:42px}
+.rate{gap:5px}.rate button{min-height:46px;font-size:12px;border-radius:13px;padding:3px 0}.rate small{font-size:10px;letter-spacing:-.01em}
+#end{gap:10px}#end svg{width:170px}#end p{font-size:13px}#end .more{min-height:42px;border-radius:13px}
+dialog{padding:14px;border-radius:16px;width:calc(100% - 16px)}#dh{font-size:18px!important}dialog label{margin:8px 0 4px}dialog textarea{min-height:58px!important}#chips{gap:4px}#chips button{min-height:34px;padding:0 9px;border-radius:9px}dialog .row{margin-top:10px!important}
+#toast{left:8px;right:8px;bottom:60px;min-height:42px;font-size:12px;padding:5px 5px 5px 12px;border-radius:12px}#toast button{padding:0 8px}
+}
+</style>
 
 <script>/* ts-fsrs 5.4.2, MIT, github.com/open-spaced-repetition/ts-fsrs */
 (function (global, factory) {
@@ -2270,7 +2299,7 @@ const ago=ms=>{const m=ms/6e4;if(m<1.5)return'через минуту';if(m<60)r
 let touched=Date.now(),tick=Date.now(),dirty=0;
 for(const e of['pointerdown','keydown','scroll','input'])addEventListener(e,()=>touched=Date.now(),{passive:true,capture:true});
 setInterval(()=>{const n=Date.now(),d=n-tick;tick=n;
-  if(document.visibilityState!=='visible'||d>5000||(n-touched>45e3&&!recOn&&!talking))return;
+  if(document.visibilityState!=='visible'||d>5000||(n-touched>45e3&&!recOn&&!talking&&!warm))return;
   day().ms+=d;if(++dirty>=10){dirty=0;save()}},1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){save();hush();if(recOn)dropRec()}else{tick=touched=Date.now();route()}});
 const mins=ms=>ms>0?Math.max(1,Math.round(ms/6e4)):0;
@@ -2280,21 +2309,21 @@ const syn=window.speechSynthesis;let voices=[],talking=false,token=0;
 const lang=v=>v.lang.replace('_','-');
 const loadVoices=()=>{voices=(syn?.getVoices()||[]).filter(v=>/^en/i.test(v.lang)).sort((a,b)=>(/US/i.test(lang(b))-/US/i.test(lang(a)))||(b.localService-a.localService)||a.name.localeCompare(b.name));drawVoices()};
 const voice=()=>voices.find(v=>v.voiceURI===S.set.voice)||voices.find(v=>/US/i.test(lang(v)))||voices[0];
-const speak=t=>new Promise(res=>{const my=++token;mine?.pause();
+const speak=(t,btn='say')=>new Promise(res=>{const my=++token;mine?.pause();
   if(!syn){toast('В этом браузере нет озвучки');return res(false)}
   const busy=syn.speaking||syn.pending;syn.cancel();
   const u=new SpeechSynthesisUtterance(plain(t)),v=voice();u.lang=v?lang(v):'en-US';if(v)u.voice=v;u.rate=S.set.rate;
-  let over=false;const end=ok=>{if(over)return;over=true;clearTimeout(lim);if(my===token){talking=false;$('say').classList.remove('on')}res(ok&&my===token)};
+  let over=false;const end=ok=>{if(over)return;over=true;clearTimeout(lim);if(my===token){talking=false;if(btn)$(btn).classList.remove('on')}res(ok&&my===token)};
   const lim=setTimeout(()=>end(true),4000+plain(t).length*220);
   u.onend=()=>end(true);u.onerror=e=>{if(my===token&&!/interrupted|canceled/.test(e.error))toast('Голос не сработал. Проверьте его в настройках.');end(false)};
-  talking=true;$('say').classList.add('on');
+  talking=true;if(btn)$(btn).classList.add('on');
   setTimeout(()=>{if(my===token)syn.speak(u);else end(false)},busy?80:0)});
-const hush=()=>{token++;talking=false;syn?.cancel();mine?.pause();$('say').classList.remove('on');$('cmp').classList.remove('on')};
+const hush=()=>{token++;talking=false;syn?.cancel();mine?.pause();$('say').classList.remove('on');cmpOff()};
 
 /* ---------- запись себя ---------- */
 let mine=null,recOn=null,asking=false;
 const setMine=b=>{mine?.pause();if(mine)URL.revokeObjectURL(mine.src);mine=b?new Audio(URL.createObjectURL(b)):null;$('cmp').disabled=!mine};
-const recUI=()=>{const b=$('rec');b.classList.toggle('on',!!recOn);b.querySelector('use').setAttribute('href',recOn?'#stop':'#mic');b.querySelector('em').textContent=recOn?'Готово':mine?'Ещё раз':'Записать'};
+const recUI=()=>{const b=$('rec');b.classList.toggle('on',!!recOn);b.querySelector('use').setAttribute('href',recOn?'#i-stop':'#i-mic');b.querySelector('em').textContent=recOn?'Готово':mine?'Ещё раз':'Записать'};
 const dropRec=()=>{if(recOn){recOn.drop=true;try{recOn.stop()}catch{}}};
 const record=async()=>{
   if(recOn){recOn.stop();return}if(asking)return;hush();
@@ -2305,13 +2334,23 @@ const record=async()=>{
   let r;try{r=new MediaRecorder(st);}catch{st.getTracks().forEach(t=>t.stop());return toast('Телефон не дал начать запись')}
   const parts=[];recOn=r;let ac,raf;
   r.ondataavailable=e=>parts.push(e.data);
-  r.onstop=()=>{st.getTracks().forEach(t=>t.stop());cancelAnimationFrame(raf);ac?.close();if(recOn===r)recOn=null;if(!r.drop&&card===cur){setMine(new Blob(parts,{type:r.mimeType}));setTimeout(()=>{if(card===cur)compare()},250)}recUI()};
+  r.onstop=()=>{st.getTracks().forEach(t=>t.stop());cancelAnimationFrame(raf);ac?.close();if(recOn===r)recOn=null;if(!r.drop&&card===cur){setMine(new Blob(parts,{type:r.mimeType}));compare(1300)}recUI()};
   r.start();recUI();setTimeout(()=>{if(recOn===r)r.stop()},20000);
   try{ac=new AudioContext();const an=ac.createAnalyser(),a=new Uint8Array(256);an.fftSize=256;ac.createMediaStreamSource(st).connect(an);
     const f=()=>{an.getByteTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v-128));$('rec').style.setProperty('--lvl',Math.min(1,m/70));raf=requestAnimationFrame(f)};f()}catch{}};
-const compare=async()=>{const c=cur,m=mine;if(!m)return;$('cmp').classList.add('on');
-  const ok=await speak(c.en);if(!ok&&syn&&voices.length||cur!==c||mine!==m||recOn){$('cmp').classList.remove('on');return}
-  m.currentTime=0;m.onended=m.onpause=()=>$('cmp').classList.remove('on');m.play().catch(()=>$('cmp').classList.remove('on'))};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// Телефон и Bluetooth-наушники включают звук не сразу и срезают начало фразы.
+// Поэтому сначала идёт неслышный сигнал, а диктор начинает после паузы.
+let warm=null,cmpRun=0;
+const warmOn=()=>{warmOff();try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();g.gain.value=.0006;o.frequency.value=60;o.connect(g).connect(c.destination);o.start();c.resume?.();warm=c}catch{}};
+const warmOff=()=>{warm?.close().catch(()=>{});warm=null};
+const cmpUI=t=>{$('cmp').classList.toggle('on',!!t);$('cmp').querySelector('em').textContent=t||'Сравнить'};
+const cmpOff=()=>{cmpRun++;warmOff();cmpUI('')};
+const compare=async(pause=800)=>{const c=cur,m=mine;if(!m)return;hush();const my=++cmpRun,on=()=>my===cmpRun&&cur===c&&mine===m&&!recOn;
+  cmpUI('Диктор');warmOn();await wait(pause);if(!on())return;
+  await speak(c.en,null);if(!on())return;
+  cmpUI('Вы');await wait(350);if(!on())return;
+  m.currentTime=0;m.onended=()=>{if(on())cmpOff()};m.play().catch(()=>{if(on())cmpOff()})};
 
 /* ---------- занятие ---------- */
 let cur=null,done=0;
@@ -2321,7 +2360,7 @@ const drawText=()=>{$('en').innerHTML=hl(cur.en);$('ruu').textContent=cur.ru;$('
 const track=()=>{const l=left(),p=done+l?done/(done+l)*100:100;document.querySelector('.track u').style.width=p+'%';document.querySelector('.track svg').style.left=p+'%'};
 const drawStudy=()=>{track();$('back').disabled=!undo;$('edit').disabled=!cur;$('rates').hidden=true;$('show').hidden=$('sc').hidden=!cur;$('end').hidden=!!cur;
   if(!cur)return drawEnd();
-  drawText();$('en').classList.add('shut');$('sc').style.animation='none';void $('sc').offsetWidth;$('sc').style.animation=''};
+  drawText();$('en').classList.add('shut');$('txt').scrollTop=0;$('sc').style.animation='none';void $('sc').offsetWidth;$('sc').style.animation=''};
 const G=[[1,'Не помню'],[2,'Трудно'],[3,'Помню']];let plan=null;
 const reveal=()=>{if(!cur||!$('en').classList.contains('shut'))return;$('en').classList.remove('shut');const now=new Date();plan=F.repeat(rev(cur.f),now);
   $('rates').innerHTML=G.map(([g,t])=>`<button data-g="${g}">${t}<small>${ago(plan[g].card.due-now)}</small></button>`).join('');$('show').hidden=true;$('rates').hidden=false};
@@ -2333,7 +2372,7 @@ const drawEnd=()=>{const d=day(),fresh=S.cards.filter(c=>!c.f).length,ds=S.cards
   <h1>${S.cards.length?'На сегодня всё':'Карточек пока нет'}</h1><p>${S.cards.length?`Сегодня повторено: ${d.rev} ${cardsW(d.rev)}, ${mins(d.ms)} мин.${nx>Date.now()?' Следующее повторение '+ago(nx-Date.now())+'.':''}`:'Добавьте первые предложения в разделе «Карточки».'}</p>
   <button class="big" id="fin">Готово</button>${fresh?`<button class="more" id="more">Взять ещё ${Math.min(5,fresh)} новых</button>`:''}`;
   $('fin').onclick=()=>location.hash='';if(fresh)$('more').onclick=()=>{extra=(S.days[dk()]?.fresh||0)-S.set.fresh+5;done=0;next()}};
-$('show').onclick=reveal;$('en').onclick=reveal;$('say').onclick=()=>speak(cur.en);$('rec').onclick=record;$('cmp').onclick=()=>{if(!recOn)compare()};
+$('show').onclick=reveal;$('en').onclick=reveal;$('say').onclick=()=>{hush();speak(cur.en)};$('rec').onclick=record;$('cmp').onclick=()=>{if(recOn)return;if($('cmp').classList.contains('on'))hush();else compare()};
 $('rates').onclick=e=>{const b=e.target.closest('button');if(b)grade(+b.dataset.g)};$('back').onclick=stepBack;$('edit').onclick=()=>openCard(cur);$('quit').onclick=()=>location.hash='';
 addEventListener('keydown',e=>{if($('study').hidden||$('dlg').open||!cur)return;if(e.key===' '&&!e.target.closest('button')){e.preventDefault();reveal()}if(!$('rates').hidden&&'123'.includes(e.key))grade(+e.key)});
 
